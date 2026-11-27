@@ -13,9 +13,9 @@ class ExpenseValidationService extends ApplicationService {
         ValidationFailure(message: 'Expense category is required.'),
       );
     }
-    if (normalized.amount <= 0) {
+    if (!normalized.amount.isFinite || normalized.amount <= 0) {
       return const Failure<ExpenseInput>(
-        ValidationFailure(message: 'Amount must be greater than 0.'),
+        ValidationFailure(message: 'Amount must be a finite value greater than 0.'),
       );
     }
     return Success<ExpenseInput>(normalized);
