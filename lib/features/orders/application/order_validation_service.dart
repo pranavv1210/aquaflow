@@ -37,14 +37,16 @@ class OrderValidationService extends ApplicationService {
         ValidationFailure(message: 'Load count must be 0 or greater.'),
       );
     }
-    if (input.amount <= 0) {
+    if (!input.amount.isFinite || input.amount <= 0) {
       return const Failure<OrderInput>(
-        ValidationFailure(message: 'Amount must be greater than 0.'),
+        ValidationFailure(message: 'Amount must be a finite value greater than 0.'),
       );
     }
-    if (input.paidAmount < 0 || input.paidAmount > input.amount) {
+    if (!input.paidAmount.isFinite ||
+        input.paidAmount < 0 ||
+        input.paidAmount > input.amount) {
       return const Failure<OrderInput>(
-        ValidationFailure(message: 'Paid amount cannot exceed amount.'),
+        ValidationFailure(message: 'Paid amount must be finite and between 0 and the order amount.'),
       );
     }
     return Success<OrderInput>(input);
