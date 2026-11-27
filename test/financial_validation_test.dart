@@ -29,18 +29,14 @@ void main() {
         amount: amount,
       );
 
-  test('orders reject non-finite total amounts', () {
-    expect(order(amount: double.nan).validateForSave, isNull);
-  });
-
   test('order amount rejects NaN and infinity', () {
     expect(orderValidator.validateForSave(order(amount: double.nan)).isFailure, isTrue);
     expect(orderValidator.validateForSave(order(amount: double.infinity)).isFailure, isTrue);
   });
 
   test('paid amount rejects NaN and infinity', () {
-    expect(orderValidator.validateForSave(order(paidAmount: double.nan).copyWith(amount: 100)).isFailure, isTrue);
-    expect(orderValidator.validateForSave(order(paidAmount: double.infinity).copyWith(amount: 100)).isFailure, isTrue);
+    expect(orderValidator.validateForSave(order(paidAmount: double.nan)).isFailure, isTrue);
+    expect(orderValidator.validateForSave(order(paidAmount: double.infinity)).isFailure, isTrue);
   });
 
   test('finite valid order amounts are accepted', () {
