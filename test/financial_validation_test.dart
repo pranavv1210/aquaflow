@@ -8,7 +8,7 @@ void main() {
   const orderValidator = OrderValidationService();
   const expenseValidator = ExpenseValidationService();
 
-  OrderInput order({num amount = 100, num paidAmount = 0}) => OrderInput(
+  OrderInput order({num amount = 100, num paidAmount = 0, int loadCount = 1}) => OrderInput(
         orderDate: DateTime(2026, 11, 27),
         orderTime: DateTime(2026, 11, 27, 10),
         customerId: 'customer',
@@ -16,7 +16,7 @@ void main() {
         waterPointId: 'water-point',
         vehicleId: 'vehicle',
         driverId: 'driver',
-        loadCount: 1,
+        loadCount: loadCount,
         amount: amount,
         paidAmount: paidAmount,
         paymentStatus: 'pending',
@@ -29,7 +29,7 @@ void main() {
         amount: amount,
       );
 
-  test('order amount rejects NaN and infinity', () {
+  test('orders reject non-finite total amounts', () {
     expect(orderValidator.validateForSave(order(amount: double.nan)).isFailure, isTrue);
     expect(orderValidator.validateForSave(order(amount: double.infinity)).isFailure, isTrue);
   });
@@ -37,6 +37,11 @@ void main() {
   test('paid amount rejects NaN and infinity', () {
     expect(orderValidator.validateForSave(order(paidAmount: double.nan)).isFailure, isTrue);
     expect(orderValidator.validateForSave(order(paidAmount: double.infinity)).isFailure, isTrue);
+  });
+
+  test('orders require at least one load', () {
+    expect(orderValidator.validateForSave(order(loadCount: 0)).isFailure, isTrue);
+    expect(orderValidator.validateForSave(order(loadCount: 1)).isSuccess, isTrue);
   });
 
   test('finite valid order amounts are accepted', () {
