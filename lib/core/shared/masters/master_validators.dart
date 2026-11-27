@@ -25,7 +25,7 @@ class MasterValidators {
 
   static String? positiveAmount(String? value) {
     final parsed = num.tryParse(value?.trim() ?? '');
-    if (parsed == null || parsed <= 0) {
+    if (parsed == null || !parsed.isFinite || parsed <= 0) {
       return 'Amount must be greater than 0';
     }
     return null;
