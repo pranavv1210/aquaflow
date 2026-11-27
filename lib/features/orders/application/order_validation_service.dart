@@ -32,9 +32,9 @@ class OrderValidationService extends ApplicationService {
         ValidationFailure(message: 'Driver is required.'),
       );
     }
-    if (input.loadCount < 0) {
+    if (input.loadCount < 1) {
       return const Failure<OrderInput>(
-        ValidationFailure(message: 'Load count must be 0 or greater.'),
+        ValidationFailure(message: 'Load count must be 1 or greater.'),
       );
     }
     if (!input.amount.isFinite || input.amount <= 0) {
